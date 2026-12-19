@@ -1,0 +1,48 @@
+{
+  "name": "ifsc-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IFSC lookup and validation monorepo: shared contracts, three microservices, and a GitHub Pages web app.",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @ifsc/shared && npm run build -w @ifsc/validation && npm run build -w @ifsc/lookup && npm run build -w @ifsc/gateway && npm run build -w @ifsc/web",
+    "build:shared": "npm run build -w @ifsc/shared",
+    "build:services": "npm run build:shared && npm run build -w @ifsc/validation && npm run build -w @ifsc/lookup && npm run build -w @ifsc/gateway",
+    "build:web": "npm run build:shared && npm run build -w @ifsc/web",
+    "dev:validation": "npm run build:shared && npm run dev -w @ifsc/validation",
+    "dev:lookup": "npm run build:shared && npm run dev -w @ifsc/lookup",
+    "dev:gateway": "npm run build:shared && npm run dev -w @ifsc/gateway",
+    "dev:web": "npm run build:shared && npm run dev -w @ifsc/web",
+    "start:validation": "npm run start -w @ifsc/validation",
+    "start:lookup": "npm run start -w @ifsc/lookup",
+    "start:gateway": "npm run start -w @ifsc/gateway",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "serve:web": "node scripts/serve-web.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "check": "npm run build && npm run lint && npm run format:check && npm run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
