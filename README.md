@@ -1,10 +1,34 @@
 # IFSC Lookup
 
-Fast, accessible IFSC (Indian Financial System Code) lookup. Enter an 11-character code to see bank, branch, address, MICR and SWIFT details. Static web app plus three small HTTP services.
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?style=flat-square&logo=node.js&logoColor=white)
 
-![IFSC Lookup — desktop view](docs/screenshot.png)
+Find Indian bank branch details from an 11-character IFSC code.
 
-## Run
+**Live demo:** https://anujsaxenadev.github.io/IFSC/
+
+![IFSC Lookup](docs/screenshot.png)
+
+## Features
+
+- Validates the IFSC code as you type and looks it up when it is complete.
+- Shows bank, branch, address, MICR and SWIFT details.
+- Copies the IFSC code and keeps recent searches.
+- The static site calls the public [Razorpay IFSC API](https://ifsc.razorpay.com/) directly.
+
+## Run the web app locally
+
+Needs Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run build:web
+npm run serve:web    # http://127.0.0.1:4173/IFSC/
+```
+
+## Run the services locally
 
 ```bash
 npm install
@@ -12,28 +36,12 @@ npm run build
 npm run start:validation   # 4102
 npm run start:lookup       # 4101
 npm run start:gateway      # 4100
-npm run serve:web          # http://127.0.0.1:4173/IFSC/
 ```
 
 ## Commands
 
-```bash
-npm run dev:web     # Vite dev server
-npm run build:web   # build web app
-npm run test        # all tests
-npm run check       # build + lint + format + tests
-```
-
-## Ports
-
-- Gateway: 4100 (`/health`, `/api/ifsc/:ifsc`)
-- Lookup: 4101 (`/health`, `/lookup/:ifsc`)
-- Validation: 4102 (`/health`, `/validate/:ifsc`, `POST /validate`)
-
-## Config
-
-`PORT`, `HOST`, `LOG_LEVEL` (all). Gateway: `VALIDATION_SERVICE_URL`, `LOOKUP_SERVICE_URL`, `CORS_ORIGINS`, `UPSTREAM_TIMEOUT_MS`. Lookup: `RAZORPAY_BASE_URL`, `RAZORPAY_TIMEOUT_MS`, `CACHE_TTL_MS`, `CACHE_MAX_ENTRIES`. Web: `VITE_GATEWAY_URL`, `VITE_RAZORPAY_BASE_URL`.
-
-## GitHub Pages
-
-Workflow `.github/workflows/deploy-pages.yml` builds and deploys `apps/web/dist`. Set **Settings → Pages → Source = GitHub Actions**, then push to `master` or run the workflow manually. The static site calls the public Razorpay IFSC API directly.
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `npm run test`  | Run all tests.                       |
+| `npm run lint`  | Lint the code.                       |
+| `npm run check` | Build, lint, format check, and test. |

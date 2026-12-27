@@ -66,6 +66,20 @@ describe('<App />', () => {
     expect(window.location.search).toBe('?q=HDFC0000001');
   });
 
+  it('cleans pasted codes that contain spaces or lowercase letters', async () => {
+    const user = userEvent.setup();
+    const repo = fakeRepository();
+    render(<App repository={repo} />);
+
+    const input = screen.getByLabelText('IFSC code');
+    await user.click(input);
+    await user.paste('  hdfc 0000001  ');
+
+    expect(input).toHaveValue('HDFC0000001');
+    expect(await screen.findByRole('heading', { name: 'HDFC Bank' })).toBeInTheDocument();
+    expect(repo.lookup).toHaveBeenCalledWith('HDFC0000001', expect.anything());
+  });
+
   it('searches when the user submits with the button', async () => {
     const user = userEvent.setup();
     const repo = fakeRepository();

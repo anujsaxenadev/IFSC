@@ -43,7 +43,6 @@ export function SearchForm({
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            maxLength={11}
             inputMode="text"
             aria-invalid={fieldError ? 'true' : 'false'}
             aria-describedby={fieldError ? 'ifsc-error ifsc-hint' : 'ifsc-hint'}
